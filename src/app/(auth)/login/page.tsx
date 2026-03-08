@@ -1,8 +1,5 @@
-import LogInForm from '@/components/features/auth/login-form';
-import { Button } from '@/components/ui/button';
+import LoginForm from '@/components/features/auth/login-form';
 import { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Login',
@@ -11,25 +8,12 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <div className="min-h-screen flex justify-center items-center">
-      <div className="max-w-xl w-full px-8">
-        <div className="flex justify-center"></div>
+      <div className="max-w-xl w-full h-20 px-8">
+        <h1 className="text-orange-600 text-4xl font-semibold my-6 text-center">
+          เข้าสู่ระบบ
+        </h1>
 
-        <h2 className="text-lg font-medium my-6">Log in to FlipShortSport</h2>
-
-        <LogInForm />
-
-        <div className="mt-12">
-          <Button
-            className="w-full rounded-full border-primary text-primary hover:text-primary"
-            variant="outline"
-          >
-            <Link href="/register">Create new account</Link>
-          </Button>
-        </div>
-
-        <div className="mt-6 flex justify-center">
-          <Image src="/meta.svg" alt="Meta" width={60} height={12} />
-        </div>
+        <LoginForm />
       </div>
     </div>
   );

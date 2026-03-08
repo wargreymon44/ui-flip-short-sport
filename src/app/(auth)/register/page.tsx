@@ -1,51 +1,41 @@
-import Header from '@/components/custom/Header';
 import RegisterForm from '@/components/features/auth/register-form';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft } from 'lucide-react';
+import { MoveLeft } from 'lucide-react';
 import { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Register',
+  title: 'สมัครสมาชิก',
 };
 
 export default function RegisterPage() {
   return (
-    <>
-      <Header />
-    </>
+    <div className="min-h-screen flex justify-center items-center">
+      <div className="grid gap-6 min-w-xl p-4 mx-auto">
+        {/* {Back Button} */}
+        <div>
+          <Button variant="ghost" className="rounded-full size-10" asChild>
+            <Link href="/login">
+              <MoveLeft />
+            </Link>
+          </Button>
+        </div>
+
+        {/* {Title} */}
+        <div>
+          <h1 className="text-orange-600 text-4xl font-semibold text-center">
+            สมัครสมาชิก
+          </h1>
+        </div>
+
+        {/* {Register form} */}
+        <RegisterForm />
+
+        {/* {Already have an account button} */}
+        <Button variant="outline" className="rounded-full" asChild>
+          <Link href="/login">มีบัญชีอยู่แล้ว</Link>
+        </Button>
+      </div>
+    </div>
   );
-  // <div className="min-h-screen flex justify-center items-center">
-  //   <div className="grid gap-6 max-w-xl mx-auto p-4">
-  //     {/* Back button */}
-  //     <div className="-mx-4">
-  //       <Button variant="ghost" className="rounded-full size-10" asChild>
-  //         <Link href="/login">
-  //           <ChevronLeft />
-  //         </Link>
-  //       </Button>
-  //     </div>
-
-  //     {/* Meta logo */}
-  //     <Image alt="Meta" src="/meta.svg" width={60} height={12} />
-
-  //     {/* Title */}
-  //     <div>
-  //       <h1 className="text-2xl font-semibold">Get started on Facebook</h1>
-  //       <p className="text-sm text-muted-foreground">
-  //         Create an account to connect with friends, family and communities of
-  //         people who share your interests.
-  //       </p>
-  //     </div>
-
-  //     {/* Register form */}
-  //     <RegisterForm />
-
-  //     {/* Already have account button */}
-  //     <Button variant="outline" className="rounded-full" asChild>
-  //       <Link href="/login">I already have an account</Link>
-  //     </Button>
-  //   </div>
-  // </div>
 }

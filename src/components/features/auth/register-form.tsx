@@ -1,44 +1,152 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
-import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { RegisterInput, registerSchema } from '@/lib/schemas/auth.schema';
+import { simLoading } from '@/lib/utils';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Loader } from 'lucide-react';
+import { useTransition } from 'react';
+
+import { Controller, useForm } from 'react-hook-form';
 
 export default function RegisterForm() {
+  const { handleSubmit, control } = useForm<RegisterInput>({
+    defaultValues: {
+      firstName: '',
+      lastName: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
+    },
+    resolver: zodResolver(registerSchema),
+  });
+
+  const [isPending, startTransition] = useTransition();
+
+  const onSubmit = (data: RegisterInput) => {
+    startTransition(async () => {
+      await simLoading();
+    });
+  };
+
   return (
-    <form>
+    <form onSubmit={handleSubmit(onSubmit)}>
       <FieldGroup>
         <div className="grid grid-cols-2 gap-3">
           {/* {ชื่อ} */}
-          <Field>
-            <FieldLabel>ชื่อ</FieldLabel>
-            <Input placeholder="กรอกชื่อ" />
-          </Field>
+          <Controller
+            control={control}
+            name="firstName"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={field.name}>ชื่อ</FieldLabel>
+                <Input
+                  {...field}
+                  id={field.name}
+                  placeholder="กรอกชื่อ"
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+
           {/* {นามสกุล} */}
-          <Field>
-            <FieldLabel>นามสกุล</FieldLabel>
-            <Input placeholder="กรอกนามสกุล" />
-          </Field>
+          <Controller
+            control={control}
+            name="lastName"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={field.name}>นามสกุล</FieldLabel>
+                <Input
+                  {...field}
+                  id={field.name}
+                  placeholder="กรอกนามสกุล"
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
         </div>
 
         {/* {Email} */}
-        <Field>
-          <FieldLabel>Email</FieldLabel>
-          <Input placeholder="Enter your E-mail" />
-        </Field>
+        <Controller
+          control={control}
+          name="email"
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                placeholder="Enter your E-mail"
+                aria-invalid={fieldState.invalid}
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
 
         {/* {password} */}
-        <Field>
-          <FieldLabel>พาสเวิร์ด</FieldLabel>
-          <Input placeholder="Enter your Password" />
-        </Field>
+        <Controller
+          control={control}
+          name="password"
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>password</FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                placeholder="Enter your password"
+                aria-invalid={fieldState.invalid}
+                type="password"
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
 
         {/* {confirmPassword} */}
-        <Field>
-          <FieldLabel>ยืนยันพาสเวิร์ด</FieldLabel>
-          <Input placeholder="Enter your ConfirmPassword" />
-        </Field>
+        <Controller
+          control={control}
+          name="confirmPassword"
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>ยืนยันพาสเวิร์ด</FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                placeholder="Enter your ConfirmPassword"
+                aria-invalid={fieldState.invalid}
+                type="password"
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
 
         <Field>
-          <Button className="text-black font-semibold">ลงทะเบียน</Button>
+          <Button className="text-black font-semibold" disabled={isPending}>
+            {isPending ? (
+              <>
+                <Loader className="animate-spin" /> กำลังสร้างบัญชี... {''}
+              </>
+            ) : (
+              'ลงทะเบียน'
+            )}
+          </Button>
         </Field>
       </FieldGroup>
     </form>

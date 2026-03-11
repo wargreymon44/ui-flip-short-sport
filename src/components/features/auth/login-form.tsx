@@ -1,5 +1,6 @@
 'use client';
 
+import { Alert, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
   Field,
@@ -8,16 +9,21 @@ import {
   FieldLabel,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { login } from '@/lib/actions/auth.action';
 import { LoginInput, loginSchema } from '@/lib/schemas/auth.schema';
-import { simLoading } from '@/lib/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader } from 'lucide-react';
+import { AlertCircle, Loader } from 'lucide-react';
 import Link from 'next/link';
 import { useTransition } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
 export default function LoginForm() {
-  const { handleSubmit, control } = useForm<LoginInput>({
+  const {
+    handleSubmit,
+    control,
+    setError,
+    formState: { errors },
+  } = useForm<LoginInput>({
     defaultValues: {
       email: '',
       password: '',
@@ -29,12 +35,23 @@ export default function LoginForm() {
 
   const onSubmit = (data: LoginInput) => {
     startTransition(async () => {
-      await simLoading();
+      const res = await login(data);
+      if (!res.success) {
+        setError('root', {
+          message: 'The email or password you entered is incorrect',
+        });
+      }
     });
   };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
+      {errors.root && (
+        <Alert variant="destructive" className="bg-red-100 mb-4 border-red-400">
+          <AlertCircle />
+          <AlertTitle>{errors.root.message}</AlertTitle>
+        </Alert>
+      )}
       <FieldGroup className="gap-4">
         {/* {Email} */}
         <Controller

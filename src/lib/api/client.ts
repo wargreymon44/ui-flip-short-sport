@@ -29,6 +29,7 @@ const apiFetch = async <T>(
   };
 
   const res = await fetch(`${BACKEND_URL}${url}`, config);
+  console.log(res);
   if (!res.ok) {
     console.log('FETCH ERROR');
     const error = await res.json();

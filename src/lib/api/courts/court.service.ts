@@ -6,6 +6,7 @@ export interface Court {
   pricePerHour: number;
   images: string;
   averagePoints: number;
+  description: string;
 }
 
 export interface ApiResponse<T> {
@@ -17,4 +18,7 @@ export interface ApiResponse<T> {
 
 const court = () => api.get<ApiResponse<Court[]>>('/court');
 
-export const courtService = { court };
+const courtDetail = (courtId: string) =>
+  api.get<ApiResponse<Court>>(`/court/detail/${courtId}`);
+
+export const courtService = { court, courtDetail };

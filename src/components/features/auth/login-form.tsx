@@ -38,7 +38,7 @@ export default function LoginForm() {
       const res = await login(data);
       if (!res.success) {
         setError('root', {
-          message: 'The email or password you entered is incorrect',
+          message: 'อีเมมล์หรือพาสเวิร์ดไม่ถูกต้อง',
         });
       }
     });

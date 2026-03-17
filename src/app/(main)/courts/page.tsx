@@ -1,6 +1,11 @@
 import { courtService } from '@/lib/api/courts/court.service';
+import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'จองสนาม',
+};
 
 export default async function CourtPage() {
   const data = await courtService.court();

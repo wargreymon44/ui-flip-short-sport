@@ -1,9 +1,15 @@
-import UserSideBar from '@/components/features/user/user-sidebar';
+import AdminSideBar from '@/components/features/admin/admin-sidebar';
 
 export default function MainLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="flex justify-center items-center">{children}</div>;
+  return (
+    <div className="flex min-h-screen">
+      {/* Sidebar */}
+      <aside></aside>
+      {children}
+    </div>
+  );
 }

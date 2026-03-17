@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="bg-[#2A6CC2] h-40 flex justify-around items-center">
       <div className="max-w-500">
         <h1 className=" text-white text-2xl p-2 max-w-50">Flip Short Sport</h1>
-        <p className="text-white flex-col max-w-45">
+        <p className="text-white max-w-45">
           บริการให้เช่าสนาม ใจกลางเมือง ทั้งในรูปแบบ 3x3 และ 5x5 สนามบาสติดแอร์
         </p>
       </div>

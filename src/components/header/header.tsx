@@ -11,6 +11,8 @@ export default function Header() {
         <Link href="/">ติดต่อเรา</Link>
         <Link href="/login">เข้าสู่ระบบ</Link>
         <Link href="/register">สมัครสมาชิก</Link>
+        {/* {false && <Link href="/login">เข้าสู่ระบบ</Link>}
+        {false && <Link href="/register">สมัครสมาชิก</Link>} */}
       </nav>
     </header>
   );

@@ -1,5 +1,7 @@
+import { Button } from '@/components/ui/button';
 import { courtService } from '@/lib/api/courts/court.service';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default async function CourtDetailPage(
   props: PageProps<'/courts/[courtId]'>,
@@ -25,6 +27,9 @@ export default async function CourtDetailPage(
         <p className="flex items-center justify-center p-4 text-2xl">
           ชั่วโมงละ {res.data.pricePerHour} บาท
         </p>
+        <Button className="text-black text-2xl">
+          <Link href="/">จองเลย</Link>
+        </Button>
       </div>
     </>
   );

@@ -8,8 +8,8 @@ export default function ImageUploadDialogue() {
   const [file, setFile] = useState<File | null>(null);
 
   return (
-    <div className="flex  justify-center">
-      <Button className="rounded-lg flex-col bg-amber-300 text-black min-h-screen max-w-20 max-h-30">
+    <div className="justify-center min-h-screen">
+      <Button className="rounded-b-md  bg-silver-200 justify-center text-black h-30">
         <input
           type="file"
           ref={fileInputEl}

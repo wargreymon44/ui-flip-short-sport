@@ -6,8 +6,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
     Credentials({
       async authorize(credentials) {
-        const { user, accessToken } = await authService.login(credentials);
-        return { ...user, accessToken };
+        const data = await authService.login(credentials);
+        return { ...data.data.user, accessToken: data.data.accessToken };
       },
     }),
   ],
@@ -17,6 +17,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.firstName = user.firstName;
         token.lastName = user.lastName;
         token.accessToken = user.accessToken;
+        token.role = user.role;
       }
       return token;
     },
@@ -24,7 +25,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       session.user.accessToken = token.accessToken;
       session.user.firstName = token.firstName;
       session.user.lastName = token.lastName;
-
+      session.user.role = token.role;
       return session;
     },
   },

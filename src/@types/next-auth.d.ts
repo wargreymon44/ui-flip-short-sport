@@ -1,3 +1,4 @@
+import { Role } from '@/lib/api/user/user.type';
 import 'next-auth';
 import 'next-auth/jwt';
 
@@ -6,6 +7,7 @@ declare module 'next-auth' {
     firstName?: sting;
     lastName?: string;
     accessToken?: string;
+    role?: Role;
   }
 }
 
@@ -14,5 +16,6 @@ declare module 'next-auth/jwt' {
     firstName?: sting;
     lastName?: string;
     accessToken?: string;
+    role?: Role;
   }
 }

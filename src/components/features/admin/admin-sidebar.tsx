@@ -1,3 +1,8 @@
+'use client';
+
+import { Button } from '@/components/ui/button';
+import { logout } from '@/lib/actions/auth.action';
+
 import { Camera, DoorOpen } from 'lucide-react';
 import Link from 'next/link';
 
@@ -15,7 +20,7 @@ export default function AdminSideBar() {
 
       <div className="px-4 font-bold text-xl text-center py-12">
         <DoorOpen />
-        ออกจากระบบ
+        <Button onClick={() => logout()}>ออกจากระบบ</Button>
       </div>
     </div>
   );

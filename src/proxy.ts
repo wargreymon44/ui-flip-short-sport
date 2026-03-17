@@ -14,14 +14,14 @@ const publicRoutes = ['/register', '/login'];
 
 export const proxy = auth((req) => {
   const pathname = req.nextUrl.pathname;
-  const isAuthenticated = !req.auth;
+  const isAuthenticated = !!req.auth;
 
   const isProtectedRoute = protectedRoutes.some((el) =>
     el === '/' ? pathname === el : pathname.startsWith(el),
   );
 
   if (isProtectedRoute && !isAuthenticated) {
-    return NextResponse.redirect(new URL('login', req.url));
+    return NextResponse.redirect(new URL('/login', req.url));
   }
 
   const isPublicRoute = publicRoutes.some((el) =>
